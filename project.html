@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Portal Pro</title>
+
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+
+body{
+    background: linear-gradient(120deg,#1e3c72,#2a5298);
+    min-height:100vh;
+    color:#333;
+}
+
+header{
+    text-align:center;
+    padding:25px;
+    font-size:28px;
+    font-weight:600;
+    color:white;
+    letter-spacing:1px;
+}
+
+.container{
+    max-width:1000px;
+    margin:20px auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    border-radius:15px;
+    padding:25px;
+    margin-bottom:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+    animation:fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp{
+    from{opacity:0;transform:translateY(40px);}
+    to{opacity:1;transform:translateY(0);}
+}
+
+h2{
+    margin-bottom:15px;
+    color:#2a5298;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+}
+
+label{
+    font-weight:500;
+    font-size:14px;
+}
+
+input,select{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    transition:0.3s;
+}
+
+input:focus,select:focus{
+    border-color:#2a5298;
+    box-shadow:0 0 8px rgba(42,82,152,0.3);
+    outline:none;
+}
+
+.btn{
+    margin-top:20px;
+    padding:14px;
+    width:100%;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(120deg,#2a5298,#1e3c72);
+    color:white;
+    font-size:16px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.03);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+.error{
+    color:red;
+    font-size:12px;
+}
+
+.success{
+    text-align:center;
+    color:green;
+    margin-top:15px;
+    font-weight:500;
+}
+
+.footer{
+    text-align:center;
+    color:white;
+    margin-top:20px;
+    font-size:14px;
+    opacity:0.8;
+}
+
+@media(max-width:768px){
+    .grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+
+<body>
+
+<header>🎓 Student Portal Dashboard</header>
+
+<div class="container">
+
+<form id="studentForm">
+
+<div class="card">
+<h2>👤 Personal Information</h2>
+<div class="grid">
+<div>
+<label>Full Name</label>
+<input type="text" id="name">
+<div class="error" id="nameError"></div>
+</div>
+
+<div>
+<label>Email</label>
+<input type="email" id="email">
+<div class="error" id="emailError"></div>
+</div>
+
+<div>
+<label>Phone</label>
+<input type="text" id="phone">
+<div class="error" id="phoneError"></div>
+</div>
+
+<div>
+<label>Date of Birth</label>
+<input type="date" id="dob">
+</div>
+</div>
+</div>
+
+<div class="card">
+<h2>📚 Academic Information</h2>
+<div class="grid">
+<div>
+<label>Course</label>
+<input type="text" id="course">
+<div class="error" id="courseError"></div>
+</div>
+
+<div>
+<label>Year</label>
+<select id="year">
+<option value="">Select</option>
+<option>1st Year</option>
+<option>2nd Year</option>
+<option>3rd Year</option>
+<option>4th Year</option>
+</select>
+<div class="error" id="yearError"></div>
+</div>
+
+<div>
+<label>College</label>
+<input type="text" id="college">
+</div>
+
+<div>
+<label>CGPA</label>
+<input type="number" step="0.01" id="cgpa">
+</div>
+</div>
+</div>
+
+<button class="btn" type="submit">🚀 Submit Details</button>
+<div class="success" id="successMsg"></div>
+
+</form>
+
+</div>
+
+<div class="footer">© 2026 Student Portal | Designed for Modern UI</div>
+
+<script>
+document.getElementById("studentForm").addEventListener("submit",function(e){
+    e.preventDefault();
+
+    let valid=true;
+
+    document.querySelectorAll(".error").forEach(el=>el.innerText="");
+    document.getElementById("successMsg").innerText="";
+
+    let name=document.getElementById("name").value.trim();
+    let email=document.getElementById("email").value.trim();
+    let phone=document.getElementById("phone").value.trim();
+    let course=document.getElementById("course").value.trim();
+    let year=document.getElementById("year").value;
+
+    if(name===""){
+        document.getElementById("nameError").innerText="Name required";
+        valid=false;
+    }
+
+    if(email==="" || !email.includes("@")){
+        document.getElementById("emailError").innerText="Valid email required";
+        valid=false;
+    }
+
+    if(phone==="" || phone.length<10){
+        document.getElementById("phoneError").innerText="Valid phone required";
+        valid=false;
+    }
+
+    if(course===""){
+        document.getElementById("courseError").innerText="Course required";
+        valid=false;
+    }
+
+    if(year===""){
+        document.getElementById("yearError").innerText="Select year";
+        valid=false;
+    }
+
+    if(valid){
+        document.getElementById("successMsg").innerText="✅ Successfully Submitted!";
+        document.getElementById("studentForm").reset();
+    }
+});
+</script>
+
+</body>
+</html>
